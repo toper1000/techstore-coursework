@@ -6,7 +6,7 @@ export class PaymentService {
 
   constructor() {
     this.stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-      apiVersion: '2025-04-30.basil',
+      apiVersion: '2026-04-22.dahlia',
     });
   }
 
@@ -16,8 +16,7 @@ export class PaymentService {
     customerEmail: string,
     shippingAddress: string
   ): Promise<{ sessionId: string; url: string }> {
-    const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = cartItems.map(
-      (item) => ({
+    const lineItems = cartItems.map((item) => ({
         price_data: {
           currency: 'usd',
           product_data: {

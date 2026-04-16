@@ -20,7 +20,7 @@ export class UserService {
   async registerUser(input: RegisterInput): Promise<ActionResult<SafeUser>> {
     const parsed = RegisterSchema.safeParse(input);
     if (!parsed.success) {
-      return { success: false, error: parsed.error.errors[0].message };
+      return { success: false, error: parsed.error.issues[0].message };
     }
 
     const existingUser = await this.userRepository.findByEmail(parsed.data.email);
