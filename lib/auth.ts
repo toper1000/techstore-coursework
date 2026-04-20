@@ -1,6 +1,7 @@
 import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import Google from 'next-auth/providers/google';
+import { authConfig } from './auth.config';
 import { prisma } from '@/lib/database';
 import { UserService } from '@/lib/services/user.service';
 import type { Role } from '@/app/generated/prisma/client';
@@ -8,6 +9,7 @@ import type { Role } from '@/app/generated/prisma/client';
 const userService = new UserService();
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  ...authConfig,
   providers: [
     Google({
       clientId: process.env.AUTH_GOOGLE_ID,
@@ -86,10 +88,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
       return true;
     },
-  },
-  pages: {
-    signIn: '/auth/login',
-    error: '/auth/error',
   },
   secret: process.env.NEXTAUTH_SECRET,
 });
