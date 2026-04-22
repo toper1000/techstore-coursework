@@ -40,7 +40,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         <h1 className="text-3xl font-bold text-gray-900">
           {params.category ?? 'All Products'}
         </h1>
-        <p className="text-gray-500 mt-1">
+        <p className="text-gray-600 mt-1">
           {result.total} {result.total === 1 ? 'product' : 'products'} found
         </p>
       </div>
@@ -58,8 +58,8 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
           <Suspense fallback={<LoadingSpinner text="Loading products..." />}>
             {result.items.length === 0 ? (
               <div className="text-center py-20">
-                <p className="text-gray-400 text-lg mb-4">No products found.</p>
-                <p className="text-gray-400 text-sm">Try adjusting your filters.</p>
+                <p className="text-gray-600 text-lg mb-4">No products found.</p>
+                <p className="text-gray-500 text-sm">Try adjusting your filters.</p>
               </div>
             ) : (
               <>

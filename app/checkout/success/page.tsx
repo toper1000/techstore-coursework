@@ -60,12 +60,12 @@ export default function CheckoutSuccessPage() {
           <CheckCircle className="w-10 h-10 text-green-600" />
         </div>
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Order Confirmed!</h1>
-        <p className="text-gray-500 mb-2">
+        <p className="text-gray-600 mb-2">
           Thank you for your purchase. Your order has been received and is being processed.
         </p>
         {orderId && (
-          <p className="text-sm text-gray-400 mb-8">
-            Order ID: <span className="font-mono text-gray-600">{orderId}</span>
+          <p className="text-sm text-gray-500 mb-8">
+            Order ID: <span className="font-mono text-gray-700">{orderId}</span>
           </p>
         )}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">

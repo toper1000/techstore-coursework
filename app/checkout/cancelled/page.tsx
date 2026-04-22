@@ -9,7 +9,7 @@ export default function CheckoutCancelledPage() {
           <XCircle className="w-10 h-10 text-red-500" />
         </div>
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Payment Cancelled</h1>
-        <p className="text-gray-500 mb-8">
+        <p className="text-gray-600 mb-8">
           Your payment was cancelled and no charges were made. Your cart items are still saved.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -9,7 +9,7 @@ export default function AuthErrorPage() {
           <AlertTriangle className="w-8 h-8 text-red-600" />
         </div>
         <h1 className="text-2xl font-bold text-gray-900 mb-2">Authentication Error</h1>
-        <p className="text-gray-500 mb-8">
+        <p className="text-gray-600 mb-8">
           Something went wrong during authentication. This may be due to an invalid or expired link.
         </p>
         <Link

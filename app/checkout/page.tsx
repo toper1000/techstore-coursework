@@ -46,9 +46,9 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
-        <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+        <ShoppingBag className="w-16 h-16 text-gray-400 mx-auto mb-4" />
         <h1 className="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h1>
-        <p className="text-gray-500 mb-8">Add some products before checking out.</p>
+        <p className="text-gray-600 mb-8">Add some products before checking out.</p>
         <Link
           href="/products"
           className="bg-blue-600 text-white font-semibold px-6 py-3 rounded-xl hover:bg-blue-700 transition-colors"

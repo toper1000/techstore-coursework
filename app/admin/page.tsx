@@ -83,8 +83,8 @@ export default async function AdminPage() {
         </div>
 
         {orders.length === 0 ? (
-          <div className="text-center py-16 text-gray-400">
-            <ShoppingBag className="w-12 h-12 mx-auto mb-3" />
+          <div className="text-center py-16 text-gray-600">
+            <ShoppingBag className="w-12 h-12 mx-auto mb-3 text-gray-400" />
             <p>No orders yet</p>
           </div>
         ) : (
@@ -92,22 +92,22 @@ export default async function AdminPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-gray-100">
-                  <th className="text-left text-xs font-medium text-gray-500 uppercase tracking-wide px-6 py-3">
+                  <th className="text-left text-xs font-medium text-gray-600 uppercase tracking-wide px-6 py-3">
                     Order
                   </th>
-                  <th className="text-left text-xs font-medium text-gray-500 uppercase tracking-wide px-6 py-3">
+                  <th className="text-left text-xs font-medium text-gray-600 uppercase tracking-wide px-6 py-3">
                     Customer
                   </th>
-                  <th className="text-left text-xs font-medium text-gray-500 uppercase tracking-wide px-6 py-3">
+                  <th className="text-left text-xs font-medium text-gray-600 uppercase tracking-wide px-6 py-3">
                     Date
                   </th>
-                  <th className="text-left text-xs font-medium text-gray-500 uppercase tracking-wide px-6 py-3">
+                  <th className="text-left text-xs font-medium text-gray-600 uppercase tracking-wide px-6 py-3">
                     Total
                   </th>
-                  <th className="text-left text-xs font-medium text-gray-500 uppercase tracking-wide px-6 py-3">
+                  <th className="text-left text-xs font-medium text-gray-600 uppercase tracking-wide px-6 py-3">
                     Status
                   </th>
-                  <th className="text-left text-xs font-medium text-gray-500 uppercase tracking-wide px-6 py-3">
+                  <th className="text-left text-xs font-medium text-gray-600 uppercase tracking-wide px-6 py-3">
                     Actions
                   </th>
                 </tr>

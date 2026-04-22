@@ -77,7 +77,7 @@ export default function LoginPage() {
               <div className="w-full border-t border-gray-200" />
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-white px-4 text-sm text-gray-400">or</span>
+              <span className="bg-white px-4 text-sm text-gray-500">or</span>
             </div>
           </div>
 

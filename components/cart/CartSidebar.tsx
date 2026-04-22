@@ -41,11 +41,11 @@ export function CartSidebar() {
 
         <div className="flex-1 overflow-y-auto">
           {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-gray-400 gap-4">
+            <div className="flex flex-col items-center justify-center h-full text-gray-500 gap-4">
               <ShoppingCart className="w-16 h-16" />
               <div className="text-center">
-                <p className="font-medium text-gray-600 mb-1">Your cart is empty</p>
-                <p className="text-sm">Add some products to get started</p>
+                <p className="font-medium text-gray-700 mb-1">Your cart is empty</p>
+                <p className="text-sm text-gray-600">Add some products to get started</p>
               </div>
               <Link
                 href="/products"
@@ -134,7 +134,7 @@ export function CartSidebar() {
               <span className="text-gray-600">Subtotal</span>
               <span className="font-bold text-lg">${total.toFixed(2)}</span>
             </div>
-            <p className="text-xs text-gray-400">Shipping and taxes calculated at checkout</p>
+            <p className="text-xs text-gray-500">Shipping and taxes calculated at checkout</p>
             <Link
               href="/checkout"
               onClick={() => dispatch(closeCart())}
