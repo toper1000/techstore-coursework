@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { ShoppingCart, Star } from 'lucide-react';
 import { useAppDispatch } from '@/store/hooks';
 import { addItem, openCart } from '@/store/cart.slice';
-import type { Product } from '@/app/generated/prisma/client';
+import type { SafeProduct } from '@/lib/repositories/product.repository';
 
 type ProductCardProps = {
-  product: Product;
+  product: SafeProduct;
 };
 
 export function ProductCard({ product }: ProductCardProps) {

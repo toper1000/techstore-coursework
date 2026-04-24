@@ -20,19 +20,19 @@ export function CartSidebar() {
         onClick={() => dispatch(closeCart())}
       />
       <div className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col">
-        <div className="flex items-center justify-between p-4 border-b">
+        <div className="flex items-center justify-between p-4 border-b border-gray-200">
           <div className="flex items-center gap-2">
             <ShoppingCart className="w-5 h-5 text-blue-600" />
-            <h2 className="font-bold text-lg">Shopping Cart</h2>
+            <h2 className="font-bold text-lg text-gray-900">Shopping Cart</h2>
             {items.length > 0 && (
-              <span className="bg-blue-100 text-blue-600 text-sm font-medium px-2 py-0.5 rounded-full">
+              <span className="bg-blue-100 text-blue-700 text-sm font-medium px-2 py-0.5 rounded-full">
                 {items.length} {items.length === 1 ? 'item' : 'items'}
               </span>
             )}
           </div>
           <button
             onClick={() => dispatch(closeCart())}
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-700"
             aria-label="Close cart"
           >
             <X className="w-5 h-5" />
@@ -90,12 +90,12 @@ export function CartSidebar() {
                               })
                             )
                           }
-                          className="p-1 hover:bg-gray-100 transition-colors rounded-l-lg"
+                          className="p-1 hover:bg-gray-100 transition-colors rounded-l-lg text-gray-700"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="w-4 h-4" />
                         </button>
-                        <span className="text-sm font-medium w-6 text-center">
+                        <span className="text-sm font-medium w-6 text-center text-gray-900">
                           {item.quantity}
                         </span>
                         <button
@@ -107,7 +107,7 @@ export function CartSidebar() {
                               })
                             )
                           }
-                          className="p-1 hover:bg-gray-100 transition-colors rounded-r-lg"
+                          className="p-1 hover:bg-gray-100 transition-colors rounded-r-lg text-gray-700"
                           aria-label="Increase quantity"
                         >
                           <Plus className="w-4 h-4" />
@@ -129,10 +129,10 @@ export function CartSidebar() {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t p-4 space-y-3 bg-gray-50">
+          <div className="border-t border-gray-200 p-4 space-y-3 bg-gray-50">
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Subtotal</span>
-              <span className="font-bold text-lg">${total.toFixed(2)}</span>
+              <span className="text-gray-700">Subtotal</span>
+              <span className="font-bold text-lg text-gray-900">${total.toFixed(2)}</span>
             </div>
             <p className="text-xs text-gray-500">Shipping and taxes calculated at checkout</p>
             <Link

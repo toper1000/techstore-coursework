@@ -1,6 +1,5 @@
-import type { Product } from '@/app/generated/prisma/client';
 import type { ProductFilters, PaginatedResult, ActionResult, CreateProductInput } from '@/lib/types';
-import { ProductRepository } from '@/lib/repositories/product.repository';
+import { ProductRepository, type SafeProduct } from '@/lib/repositories/product.repository';
 
 export class ProductService {
   private readonly productRepository: ProductRepository;
@@ -9,15 +8,15 @@ export class ProductService {
     this.productRepository = new ProductRepository();
   }
 
-  async getProducts(filters: ProductFilters = {}): Promise<PaginatedResult<Product>> {
+  async getProducts(filters: ProductFilters = {}): Promise<PaginatedResult<SafeProduct>> {
     return this.productRepository.findAll(filters);
   }
 
-  async getProductById(id: string): Promise<Product | null> {
+  async getProductById(id: string): Promise<SafeProduct | null> {
     return this.productRepository.findById(id);
   }
 
-  async getFeaturedProducts(): Promise<Product[]> {
+  async getFeaturedProducts(): Promise<SafeProduct[]> {
     return this.productRepository.findFeatured();
   }
 
@@ -25,7 +24,7 @@ export class ProductService {
     return this.productRepository.findCategories();
   }
 
-  async createProduct(data: CreateProductInput): Promise<ActionResult<Product>> {
+  async createProduct(data: CreateProductInput): Promise<ActionResult<SafeProduct>> {
     if (data.price <= 0) {
       return { success: false, error: 'Product price must be greater than zero.' };
     }
@@ -40,7 +39,7 @@ export class ProductService {
   async updateProduct(
     id: string,
     data: Partial<CreateProductInput>
-  ): Promise<ActionResult<Product>> {
+  ): Promise<ActionResult<SafeProduct>> {
     const existing = await this.productRepository.findById(id);
     if (!existing) {
       return { success: false, error: 'Product not found.' };

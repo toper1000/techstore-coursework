@@ -4,10 +4,10 @@ import { ShoppingCart, Check } from 'lucide-react';
 import { useState } from 'react';
 import { useAppDispatch } from '@/store/hooks';
 import { addItem, openCart } from '@/store/cart.slice';
-import type { Product } from '@/app/generated/prisma/client';
+import type { SafeProduct } from '@/lib/repositories/product.repository';
 
 type AddToCartButtonProps = {
-  product: Product;
+  product: SafeProduct;
 };
 
 export function AddToCartButton({ product }: AddToCartButtonProps) {
@@ -50,7 +50,7 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
         <div className="flex items-center border border-gray-200 rounded-lg">
           <button
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-            className="px-3 py-2 hover:bg-gray-50 transition-colors rounded-l-lg"
+            className="px-3 py-2 hover:bg-gray-50 transition-colors rounded-l-lg text-gray-700 font-medium"
           >
             −
           </button>
@@ -59,7 +59,7 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
           </span>
           <button
             onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-            className="px-3 py-2 hover:bg-gray-50 transition-colors rounded-r-lg"
+            className="px-3 py-2 hover:bg-gray-50 transition-colors rounded-r-lg text-gray-700 font-medium"
           >
             +
           </button>
