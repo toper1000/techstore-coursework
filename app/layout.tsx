@@ -33,6 +33,10 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport = {
+  colorScheme: 'light' as const,
+};
+
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {

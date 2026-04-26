@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { PrismaClient, Role } from '../app/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import bcrypt from 'bcryptjs';
@@ -43,7 +44,7 @@ const products = [
     description:
       'Quantum HDR with 144Hz refresh rate for smooth gaming and stunning picture quality. Neo Quantum Processor 4K powered by AI upscaling. Smart TV with all streaming apps built-in.',
     price: 1799.99,
-    imageUrl: 'https://images.unsplash.com/photo-1593359677879-a4bb92f4834c?w=800',
+    imageUrl: 'https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800',
     category: 'TVs',
     stock: 10,
     featured: false,
@@ -83,7 +84,7 @@ const products = [
     description:
       '34-inch 21:9 curved IPS QHD display for immersive viewing. 160Hz refresh rate with AMD FreeSync Premium. HDR400 for vibrant colors. USB-C connectivity with 96W power delivery.',
     price: 699.99,
-    imageUrl: 'https://images.unsplash.com/photo-1527443224154-c4a573d5b6aa?w=800',
+    imageUrl: 'https://images.unsplash.com/photo-1547082299-de196ea013d6?w=800',
     category: 'Monitors',
     stock: 12,
     featured: false,
