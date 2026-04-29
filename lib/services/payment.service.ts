@@ -1,33 +1,65 @@
 import Stripe from 'stripe';
-import type { CartItem } from '@/lib/types';
+import { ProductRepository } from '@/lib/repositories/product.repository';
+
+export type CheckoutLineInput = {
+  productId: string;
+  quantity: number;
+};
+
+export type ResolvedCheckout = {
+  url: string;
+  sessionId: string;
+};
 
 export class PaymentService {
   private readonly stripe: Stripe;
+  private readonly productRepository: ProductRepository;
 
   constructor() {
     this.stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
       apiVersion: '2026-04-22.dahlia',
     });
+    this.productRepository = new ProductRepository();
   }
 
   async createCheckoutSession(
-    cartItems: CartItem[],
+    items: CheckoutLineInput[],
     userId: string,
     customerEmail: string,
     shippingAddress: string
-  ): Promise<{ sessionId: string; url: string }> {
-    const lineItems = cartItems.map((item) => ({
-        price_data: {
-          currency: 'usd',
-          product_data: {
-            name: item.name,
-            images: [item.imageUrl],
+  ): Promise<ResolvedCheckout> {
+    const lineItems = await Promise.all(
+      items.map(async (item) => {
+        const product = await this.productRepository.findById(item.productId);
+        if (!product) {
+          throw new Error(`Product ${item.productId} not found.`);
+        }
+        if (product.stock < item.quantity) {
+          throw new Error(
+            `Insufficient stock for "${product.name}". Available: ${product.stock}.`
+          );
+        }
+        return {
+          price_data: {
+            currency: 'usd',
+            product_data: {
+              name: product.name,
+              images: [product.imageUrl],
+            },
+            unit_amount: Math.round(product.price * 100),
           },
-          unit_amount: Math.round(item.price * 100),
-        },
-        quantity: item.quantity,
+          quantity: item.quantity,
+        };
       })
     );
+
+    const compactCart = items
+      .map((item) => `${item.productId}:${item.quantity}`)
+      .join(',');
+
+    if (compactCart.length > 480) {
+      throw new Error('Cart contains too many items for a single checkout session.');
+    }
 
     const session = await this.stripe.checkout.sessions.create({
       payment_method_types: ['card'],
@@ -38,14 +70,8 @@ export class PaymentService {
       customer_email: customerEmail,
       metadata: {
         userId,
-        shippingAddress,
-        cartItems: JSON.stringify(
-          cartItems.map((item) => ({
-            productId: item.productId,
-            quantity: item.quantity,
-            unitPrice: item.price,
-          }))
-        ),
+        shippingAddress: shippingAddress.slice(0, 500),
+        cart: compactCart,
       },
     });
 
@@ -66,6 +92,34 @@ export class PaymentService {
       payload,
       signature,
       process.env.STRIPE_WEBHOOK_SECRET!
+    );
+  }
+
+  parseCompactCart(cart: string): CheckoutLineInput[] {
+    return cart
+      .split(',')
+      .filter(Boolean)
+      .map((entry) => {
+        const [productId, qty] = entry.split(':');
+        return { productId, quantity: Number(qty) };
+      });
+  }
+
+  async resolveOrderItems(
+    items: CheckoutLineInput[]
+  ): Promise<Array<{ productId: string; quantity: number; unitPrice: number }>> {
+    return Promise.all(
+      items.map(async (item) => {
+        const product = await this.productRepository.findById(item.productId);
+        if (!product) {
+          throw new Error(`Product ${item.productId} not found.`);
+        }
+        return {
+          productId: item.productId,
+          quantity: item.quantity,
+          unitPrice: product.price,
+        };
+      })
     );
   }
 }

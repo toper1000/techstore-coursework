@@ -5,10 +5,13 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { CheckCircle, Package, ArrowRight, Loader2 } from 'lucide-react';
 import { fulfillOrderAfterPayment } from '@/lib/actions/payment.actions';
+import { useAppDispatch } from '@/store/hooks';
+import { clearCart } from '@/store/cart.slice';
 
 export default function CheckoutSuccessPage() {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get('session_id');
+  const dispatch = useAppDispatch();
   const [orderId, setOrderId] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -22,12 +25,13 @@ export default function CheckoutSuccessPage() {
     fulfillOrderAfterPayment(sessionId).then((result) => {
       if (result.success) {
         setOrderId(result.data.orderId);
+        dispatch(clearCart());
       } else {
         setError(result.error);
       }
       setIsProcessing(false);
     });
-  }, [sessionId]);
+  }, [sessionId, dispatch]);
 
   if (isProcessing) {
     return (

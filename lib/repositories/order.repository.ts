@@ -2,40 +2,47 @@ import type { Order, OrderStatus } from '@/app/generated/prisma/client';
 import type { OrderWithItems, CreateOrderInput } from '@/lib/types';
 import { BaseRepository } from './base.repository';
 
+const safeUserSelect = {
+  id: true,
+  email: true,
+  name: true,
+  image: true,
+  role: true,
+  emailVerified: true,
+  createdAt: true,
+  updatedAt: true,
+} as const;
+
+const orderInclude = {
+  orderItems: { include: { product: true } },
+  user: { select: safeUserSelect },
+} as const;
+
 export class OrderRepository extends BaseRepository {
   async findById(id: string): Promise<OrderWithItems | null> {
     return this.db.order.findUnique({
       where: { id },
-      include: {
-        orderItems: { include: { product: true } },
-        user: true,
-      },
+      include: orderInclude,
     }) as Promise<OrderWithItems | null>;
   }
 
   async findByUserId(userId: string): Promise<OrderWithItems[]> {
     return this.db.order.findMany({
       where: { userId },
-      include: {
-        orderItems: { include: { product: true } },
-        user: true,
-      },
+      include: orderInclude,
       orderBy: { createdAt: 'desc' },
     }) as Promise<OrderWithItems[]>;
   }
 
   async findAll(): Promise<OrderWithItems[]> {
     return this.db.order.findMany({
-      include: {
-        orderItems: { include: { product: true } },
-        user: true,
-      },
+      include: orderInclude,
       orderBy: { createdAt: 'desc' },
     }) as Promise<OrderWithItems[]>;
   }
 
   async findByStripeSessionId(stripeSessionId: string): Promise<Order | null> {
-    return this.db.order.findFirst({ where: { stripeSessionId } });
+    return this.db.order.findUnique({ where: { stripeSessionId } });
   }
 
   async create(data: CreateOrderInput): Promise<Order> {

@@ -1,15 +1,15 @@
 'use server';
 
 import { auth } from '@/lib/auth';
-import { PaymentService } from '@/lib/services/payment.service';
+import { PaymentService, type CheckoutLineInput } from '@/lib/services/payment.service';
 import { OrderService } from '@/lib/services/order.service';
-import type { CartItem, ActionResult } from '@/lib/types';
+import type { ActionResult } from '@/lib/types';
 
 const paymentService = new PaymentService();
 const orderService = new OrderService();
 
 export async function createStripeCheckoutSession(
-  cartItems: CartItem[],
+  items: CheckoutLineInput[],
   shippingAddress: string
 ): Promise<ActionResult<{ url: string }>> {
   const session = await auth();
@@ -17,18 +17,26 @@ export async function createStripeCheckoutSession(
     return { success: false, error: 'You must be logged in to checkout.' };
   }
 
-  if (cartItems.length === 0) {
+  if (items.length === 0) {
     return { success: false, error: 'Your cart is empty.' };
   }
 
-  const { url } = await paymentService.createCheckoutSession(
-    cartItems,
-    session.user.id,
-    session.user.email,
-    shippingAddress
-  );
+  if (items.some((item) => !item.productId || item.quantity < 1)) {
+    return { success: false, error: 'Invalid cart contents.' };
+  }
 
-  return { success: true, data: { url } };
+  try {
+    const { url } = await paymentService.createCheckoutSession(
+      items,
+      session.user.id,
+      session.user.email,
+      shippingAddress
+    );
+    return { success: true, data: { url } };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Checkout failed.';
+    return { success: false, error: message };
+  }
 }
 
 export async function fulfillOrderAfterPayment(
@@ -45,30 +53,35 @@ export async function fulfillOrderAfterPayment(
     return { success: false, error: 'Payment has not been completed.' };
   }
 
-  const cartItemsRaw = stripeSession.metadata?.cartItems;
-  if (!cartItemsRaw) {
+  if (stripeSession.metadata?.userId !== session.user.id) {
+    return { success: false, error: 'This order does not belong to you.' };
+  }
+
+  const cartRaw = stripeSession.metadata?.cart;
+  if (!cartRaw) {
     return { success: false, error: 'Order details not found.' };
   }
 
-  const cartItems = JSON.parse(cartItemsRaw) as Array<{
-    productId: string;
-    quantity: number;
-    unitPrice: number;
-  }>;
+  try {
+    const cartItems = paymentService.parseCompactCart(cartRaw);
+    const resolvedItems = await paymentService.resolveOrderItems(cartItems);
+    const totalAmount = Number(stripeSession.amount_total) / 100;
 
-  const totalAmount = Number(stripeSession.amount_total) / 100;
+    const result = await orderService.fulfillStripeOrder(
+      stripeSessionId,
+      session.user.id,
+      resolvedItems,
+      totalAmount,
+      stripeSession.metadata?.shippingAddress
+    );
 
-  const result = await orderService.fulfillStripeOrder(
-    stripeSessionId,
-    session.user.id,
-    cartItems,
-    totalAmount,
-    stripeSession.metadata?.shippingAddress
-  );
+    if (!result.success) {
+      return { success: false, error: result.error };
+    }
 
-  if (!result.success) {
-    return { success: false, error: result.error };
+    return { success: true, data: { orderId: result.data.id } };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Order fulfillment failed.';
+    return { success: false, error: message };
   }
-
-  return { success: true, data: { orderId: result.data.id } };
 }

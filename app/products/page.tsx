@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import Link from 'next/link';
 import { ProductCard } from '@/components/product/ProductCard';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { getProducts, getCategories } from '@/lib/actions/product.actions';
@@ -72,11 +73,12 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 {result.totalPages > 1 && (
                   <div className="mt-8 flex justify-center gap-2">
                     {Array.from({ length: result.totalPages }, (_, i) => i + 1).map((p) => (
-                      <a
+                      <Link
                         key={p}
-                        href={`?${new URLSearchParams({
+                        href={`/products?${new URLSearchParams({
                           ...(params.category && { category: params.category }),
                           ...(params.search && { search: params.search }),
+                          ...(params.featured && { featured: params.featured }),
                           page: String(p),
                         }).toString()}`}
                         className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
@@ -86,7 +88,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                         }`}
                       >
                         {p}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 )}

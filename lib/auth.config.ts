@@ -1,4 +1,5 @@
 import type { NextAuthConfig } from 'next-auth';
+import type { Role } from '@/app/generated/prisma/client';
 
 export const authConfig: NextAuthConfig = {
   providers: [],
@@ -7,9 +8,16 @@ export const authConfig: NextAuthConfig = {
     error: '/auth/error',
   },
   callbacks: {
+    async session({ session, token }) {
+      if (token && session.user) {
+        session.user.id = token.id as string;
+        session.user.role = token.role as Role;
+      }
+      return session;
+    },
     authorized({ auth, request }) {
       const isLoggedIn = !!auth?.user;
-      const isAdmin = (auth?.user as { role?: string } | undefined)?.role === 'ADMIN';
+      const isAdmin = auth?.user?.role === 'ADMIN';
       const { pathname } = request.nextUrl;
 
       if (pathname.startsWith('/admin')) {

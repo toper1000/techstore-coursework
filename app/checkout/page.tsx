@@ -1,7 +1,6 @@
 'use client';
 
-import { useCart, useCartTotal, useAppDispatch } from '@/store/hooks';
-import { clearCart } from '@/store/cart.slice';
+import { useCart, useCartTotal } from '@/store/hooks';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
@@ -14,7 +13,6 @@ import { createStripeCheckoutSession } from '@/lib/actions/payment.actions';
 import { ShoppingBag, Lock } from 'lucide-react';
 
 export default function CheckoutPage() {
-  const dispatch = useAppDispatch();
   const { items } = useCart();
   const total = useCartTotal();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -32,14 +30,18 @@ export default function CheckoutPage() {
 
     const fullAddress = `${data.shippingAddress}, ${data.city}, ${data.postalCode}, ${data.country}`;
 
-    const result = await createStripeCheckoutSession(items, fullAddress);
+    const checkoutItems = items.map((item) => ({
+      productId: item.productId,
+      quantity: item.quantity,
+    }));
+
+    const result = await createStripeCheckoutSession(checkoutItems, fullAddress);
 
     if (!result.success) {
       setServerError(result.error);
       return;
     }
 
-    dispatch(clearCart());
     window.location.href = result.data.url;
   }
 

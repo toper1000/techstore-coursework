@@ -85,7 +85,7 @@ model Order {
   userId          String
   status          OrderStatus @default(PENDING)
   totalAmount     Decimal     @db.Decimal(10, 2)
-  stripeSessionId String?
+  stripeSessionId String?     @unique
   shippingAddress String?     @db.Text
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
