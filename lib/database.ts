@@ -2,11 +2,11 @@ import { PrismaClient } from '@/app/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 declare global {
-  var __prismaInstance: PrismaClient | undefined;
+  var __databaseContext: DatabaseContext | undefined;
 }
 
-class DatabaseContext {
-  private static instance: DatabaseContext;
+export class DatabaseContext {
+  private static instance: DatabaseContext | null = null;
   private readonly client: PrismaClient;
 
   private constructor() {
@@ -17,9 +17,17 @@ class DatabaseContext {
   }
 
   static getInstance(): DatabaseContext {
+    if (process.env.NODE_ENV !== 'production' && globalThis.__databaseContext) {
+      return globalThis.__databaseContext;
+    }
+
     if (!DatabaseContext.instance) {
       DatabaseContext.instance = new DatabaseContext();
+      if (process.env.NODE_ENV !== 'production') {
+        globalThis.__databaseContext = DatabaseContext.instance;
+      }
     }
+
     return DatabaseContext.instance;
   }
 
@@ -28,21 +36,4 @@ class DatabaseContext {
   }
 }
 
-function createPrismaClient(): PrismaClient {
-  const adapter = new PrismaPg({
-    connectionString: process.env.DATABASE_URL!,
-  });
-  return new PrismaClient({ adapter });
-}
-
-const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
-
-export const prisma =
-  globalForPrisma.prisma ?? createPrismaClient();
-
-if (process.env.NODE_ENV !== 'production') {
-  globalForPrisma.prisma = prisma;
-}
-
-export { DatabaseContext };
-export default DatabaseContext;
+export const prisma = DatabaseContext.getInstance().prisma;

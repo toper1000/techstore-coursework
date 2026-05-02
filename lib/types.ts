@@ -4,8 +4,6 @@ export type { User, Product, Order, OrderItem, Role, OrderStatus };
 
 export type SafeUser = Omit<User, 'password'>;
 
-export type ProductWithDetails = Product;
-
 export type OrderWithItems = Order & {
   orderItems: (OrderItem & {
     product: Product;
@@ -63,9 +61,4 @@ export type CreateOrderInput = {
   totalAmount: number;
   shippingAddress?: string;
   stripeSessionId?: string;
-};
-
-export type UpdateOrderStatusInput = {
-  orderId: string;
-  status: OrderStatus;
 };
