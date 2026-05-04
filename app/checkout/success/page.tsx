@@ -13,14 +13,11 @@ export default function CheckoutSuccessPage() {
   const sessionId = searchParams.get('session_id');
   const dispatch = useAppDispatch();
   const [orderId, setOrderId] = useState<string | null>(null);
-  const [isProcessing, setIsProcessing] = useState(true);
+  const [isProcessing, setIsProcessing] = useState(!!sessionId);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!sessionId) {
-      setIsProcessing(false);
-      return;
-    }
+    if (!sessionId) return;
 
     fulfillOrderAfterPayment(sessionId).then((result) => {
       if (result.success) {

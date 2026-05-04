@@ -13,7 +13,7 @@ export class UserService {
   }
 
   private toSafeUser(user: User): SafeUser {
-    const { password: _password, ...safeUser } = user;
+    const { password, ...safeUser } = user;
     return safeUser;
   }
 

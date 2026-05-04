@@ -42,7 +42,7 @@ export default function CheckoutPage() {
       return;
     }
 
-    window.location.href = result.data.url;
+    window.location.assign(result.data.url);
   }
 
   if (items.length === 0) {
