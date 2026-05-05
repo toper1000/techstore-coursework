@@ -2,6 +2,7 @@ import type { NextAuthConfig } from 'next-auth';
 import type { Role } from '@/app/generated/prisma/client';
 
 export const authConfig: NextAuthConfig = {
+  trustHost: true,
   providers: [],
   pages: {
     signIn: '/auth/login',
