@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useSession, signOut } from 'next-auth/react';
-import { ShoppingCart, Cpu, User, LogOut, LayoutDashboard, Menu, X } from 'lucide-react';
+import { ShoppingCart, Cpu, User, LogOut, LayoutDashboard, Menu, X, Package } from 'lucide-react';
 import { useState } from 'react';
 import { useCartItemCount, useAppDispatch } from '@/store/hooks';
 import { toggleCart } from '@/store/cart.slice';
@@ -29,6 +29,15 @@ export function Navbar() {
             >
               Products
             </Link>
+            {session?.user && (
+              <Link
+                href="/orders"
+                className="flex items-center gap-1 text-gray-600 hover:text-blue-600 font-medium transition-colors"
+              >
+                <Package className="w-4 h-4" />
+                My Orders
+              </Link>
+            )}
             {session?.user?.role === 'ADMIN' && (
               <Link
                 href="/admin"
@@ -98,6 +107,15 @@ export function Navbar() {
             >
               Products
             </Link>
+            {session?.user && (
+              <Link
+                href="/orders"
+                className="block px-3 py-2 text-gray-600 hover:text-blue-600 font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                My Orders
+              </Link>
+            )}
             {session?.user?.role === 'ADMIN' && (
               <Link
                 href="/admin"
