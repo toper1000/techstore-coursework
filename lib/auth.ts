@@ -84,4 +84,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
   secret: process.env.NEXTAUTH_SECRET,
+  logger: {
+    error(error) {
+      if (error.name === 'CredentialsSignin') return;
+      console.error(error);
+    },
+  },
 });
